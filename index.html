@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Candy Cane Spelling Lane</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:Chalkboard,"Chalkboard SE","Comic Sans MS",cursive;color:#7a0010;
+background:repeating-linear-gradient(-45deg,#fff 0 30px,#ffe3e6 30px 44px,#fff 44px 74px,#e5101f22 74px 88px);overflow-x:hidden;text-align:center}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.flake{position:absolute;top:-20px;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:14px}
+h1{font-size:33px;margin:8px 0 2px;color:#d90429;text-shadow:3px 3px 0 #fff,5px 5px 0 #1b8a3a}
+.sub{font-size:17px;margin:0 0 10px;color:#1b6e34}
+.card{background:#fff;border:5px solid transparent;border-radius:22px;padding:14px;margin:10px 0;
+background-image:linear-gradient(#fff,#fff),repeating-linear-gradient(45deg,#d90429 0 12px,#fff 12px 24px);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.secret{text-align:left;font-size:16px;line-height:1.55;color:#5a1a1a}
+.secret b{color:#d90429}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:16px;font-size:20px;padding:12px 16px;margin:6px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.mode{display:block;width:100%;margin:10px 0;font-size:21px;text-align:left;text-shadow:1px 1px 0 rgba(0,0,0,.35);
+background:repeating-linear-gradient(45deg,#d90429 0 22px,#ef233c 22px 44px)}
+.mode.g{background:repeating-linear-gradient(45deg,#1b8a3a 0 22px,#25a24a 22px 44px)}
+.mode.p{background:repeating-linear-gradient(45deg,#c9184a 0 22px,#ff4d6d 22px 44px)}
+.mode.b{background:repeating-linear-gradient(45deg,#1d4e89 0 22px,#2a62a8 22px 44px)}
+.mode small{display:block;font-size:15px;opacity:.95}
+.hear{background:#1b8a3a;font-size:22px}
+.back{background:#777;font-size:16px}
+.slots{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:12px 0;min-height:56px}
+.slot{width:40px;height:52px;border-radius:10px;background:#fff;color:#d90429;font-size:30px;line-height:46px;font-weight:bold;border:3px solid #d90429}
+.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.tile{width:54px;height:58px;font-size:28px;padding:0;margin:3px;border:3px solid #fff;background:repeating-linear-gradient(45deg,#d90429 0 9px,#ef233c 9px 18px)}
+.tile.used{opacity:.25;pointer-events:none}
+.choice{display:block;width:100%;font-size:28px;background:#fff;color:#7a0010;border:4px solid #d90429;margin:9px 0}
+.choice.wrong{background:#ffd0d0;border-color:#888}.choice.right{background:#c8f7d2;border-color:#1b8a3a}
+.check{display:block;width:100%;font-size:20px;background:#fff;color:#7a0010;border:4px solid #e09f00;margin:8px 0;text-align:left}
+.check.on{background:#c8f7d2;border-color:#1b8a3a}
+.word-show{font-size:42px;letter-spacing:3px;margin:8px 0;color:#d90429}
+.sentence{font-size:30px;color:#7a0010;background:#fff3f4;border-radius:14px;padding:12px;margin:10px 0}
+.msg{font-size:21px;min-height:32px;margin:8px 0;color:#1b6e34}
+.hint{font-size:17px;color:#b5179e;min-height:24px}
+.stats{display:flex;justify-content:space-between;font-size:18px;color:#7a0010;background:#fff;border-radius:12px;padding:4px 10px}
+.cane{height:30px;border-radius:15px;background:#fff;border:3px solid #d90429;margin:8px 0;overflow:hidden;text-align:left}
+.cane i{display:block;height:100%;width:0;transition:width .5s;background:repeating-linear-gradient(45deg,#d90429 0 10px,#fff 10px 20px)}
+.hidden{display:none}
+.big{font-size:60px}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="wrap">
+  <h1>🍭 Candy Cane Spelling Lane 🎄</h1>
+  <p class="sub">Every word you spell adds a stripe. Build the whole candy cane!</p>
+
+  <div id="menu">
+    <div class="card secret">
+      <b>🍬 The Candy Cane Secret: OW makes TWO sounds!</b><br>
+      🐮 <b>ow</b> can say /ow/ like <b>c-OW</b>: m<b>eow</b>, pl<b>ow</b>, p<b>ow</b>der, fl<b>ow</b>ers<br>
+      ❄️ <b>ow</b> can say /ō/ like <b>sn-OW</b>: bel<b>ow</b>, yell<b>ow</b>, rainb<b>ow</b><br>
+      👂 Same letters, different sounds. Say the word out loud and listen!<br>
+      💡 Lots of /ō/ words end in <b>ow</b>: arr<b>ow</b>, sorr<b>ow</b>, elb<b>ow</b> (double r in arrow and sorrow, double l in yellow!)<br>
+      ⭐ <b>Tricky word:</b> your (y-o-u-r)<br>
+      <b>✏️ Dictation:</b> Did your cat meow?
+    </div>
+    <button class="hear" style="width:100%" onclick="clip('hi','Hi Aurora! Welcome to Candy Cane Spelling Lane! Can you hear me?')">🔊 Sound check: tap to hear me</button>
+    <p style="font-size:15px;color:#1b6e34;margin:2px 0 8px">No sound? Turn the volume UP and the silent switch OFF. 🔊</p>
+    <button class="mode" onclick="start('stripe')">🍭 Stripe It!<small>Hear the word, spell it with candy tiles</small></button>
+    <button class="mode g" onclick="start('sort')">🐮❄️ Cow or Snow?<small>Does the ow say /ow/ like cow or /ō/ like snow?</small></button>
+    <button class="mode p" onclick="start('jar')">🍬 Candy Jar Pick<small>Only ONE candy is spelled right. Find it!</small></button>
+    <button class="mode b" onclick="startDict()">✏️ Dictation Time<small>Write the sentence on paper, then check it</small></button>
+    <p id="bests" style="font-size:16px;color:#1b6e34"></p>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="stats"><span id="prog"></span><span>🍬 <span id="score">0</span></span></div>
+    <div class="cane"><i id="caneBar"></i></div>
+    <div class="card">
+      <div id="prompt" style="font-size:19px"></div>
+      <button class="hear" id="hearBtn" onclick="sayWord()">🔊 Hear it</button>
+      <div id="area"></div>
+      <div class="msg" id="msg"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <button class="back" onclick="menu()">🏠 Back</button>
+  </div>
+
+  <div id="done" class="hidden card">
+    <div class="big">🍭🎄🍬</div>
+    <h2 id="doneTitle" style="color:#d90429"></h2>
+    <p id="doneText" style="font-size:20px"></p>
+    <button class="hear" onclick="again()">🔁 Play again</button>
+    <button class="back" onclick="menu()">🏠 Menu</button>
+  </div>
+</div>
+
+<script>
+const WORDS=[
+ {w:"meow",snd:"cow",s:"The kitten will meow for its milk.",bad:["meou","meeow"],tip:"m-e-OW. Like a cow!"},
+ {w:"below",snd:"snow",s:"The presents are below the tree.",bad:["belo","beloe"],tip:"be-l-OW. Like snow!"},
+ {w:"growling",snd:"cow",s:"Lucy was growling at the snowman.",bad:["grouling","growlling"],tip:"gr-OW-l-ing. One l!"},
+ {w:"yellow",snd:"snow",s:"Aurora wore a yellow bow.",bad:["yelow","yeloe"],tip:"y-e-LL-OW. Double l!"},
+ {w:"arrow",snd:"snow",s:"Follow the arrow to the candy canes.",bad:["arow","arroe"],tip:"a-RR-OW. Double r!"},
+ {w:"plow",snd:"cow",s:"The snow plow cleared our street.",bad:["plou","plowe"],tip:"p-l-OW. Like cow!"},
+ {w:"snow",snd:"snow",s:"We built a snowman in the snow.",bad:["sno","snoe"],tip:"s-n-OW. The snow word!"},
+ {w:"powder",snd:"cow",s:"The fresh snow was soft like powder.",bad:["pouder","powdur"],tip:"p-OW-d-ER."},
+ {w:"elbow",snd:"snow",s:"Aurora bent her elbow to set the volleyball.",bad:["elbo","ellbow"],tip:"e-l-b-OW. One l!"},
+ {w:"shower",snd:"cow",s:"Take a warm shower before bed.",bad:["shouer","showr"],tip:"sh-OW-ER."},
+ {w:"sorrow",snd:"snow",s:"The elf felt sorrow when the cookies were gone.",bad:["sorow","sorroe"],tip:"s-o-RR-OW. Double r!"},
+ {w:"rainbow",snd:"snow",s:"The candy cane had rainbow stripes.",bad:["rainbo","ranebow"],tip:"rain + b-OW."},
+ {w:"flowers",snd:"cow",s:"Dad brought Mom pretty flowers.",bad:["flouers","flowrs"],tip:"f-l-OW-ER-s."},
+ {w:"chow",snd:"cow",s:"Time to chow down on Christmas cookies!",bad:["chowe","chaow"],tip:"ch-OW. Like cow!"},
+ {w:"your",tricky:true,s:"Is this your candy cane?",bad:["yor","yoor"],tip:"Tricky word: y-o-u-r. It has a u!"}
+];
+const DICTATION={w:"Did your cat meow?",s:"Did your cat meow?"};
+const DCHECK=["A capital D at the start","your: y-o-u-r","cat: c-a-t","meow: m-e-o-w","A question mark at the end ?"];
+const JARS=[["cow","🐮 /ow/ like COW"],["snow","❄️ /ō/ like SNOW"]];
+let mode="",list=[],i=0,score=0,tries=0,picked=[],locked=false,ticks=[];
+
+/* Real recorded audio (iPhone-safe: plays from a tap; Web Speech is the backup) */
+const AUD=new Audio();AUD.preload="auto";AUD.setAttribute("playsinline","");
+const TALK={"Sweet! You got it!":"sweet","You got it!":"gotit","Perfect! Your candy cane is complete!":"perfect","Great job, candy cane champ!":"great","Perfect sentence! Sweet job!":"dperfect","Good try! Write it one more time.":"dtry"};
+function clip(name,fallback,r){
+  try{AUD.pause();AUD.src="audio/"+name+".m4a";AUD.currentTime=0;const p=AUD.play();
+    if(p&&p.catch)p.catch(()=>tts(fallback,r));}catch(e){tts(fallback,r);}
+}
+function tts(t,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.85;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){}}
+function speak(t,r){if(TALK[t])return clip(TALK[t],t,r);tts(t,r);}
+function cur(){return list[i]}
+function sayWord(){if(mode==="dict"){clip("dict",DICTATION.s,.6);return;}const c=cur();if(c)clip("w_"+c.w,c.w+". "+c.s+" "+c.w+".");}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function $(id){return document.getElementById(id)}
+function show(id){["menu","game","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function again(){mode==="dict"?startDict():start(mode)}
+function cane(){$("caneBar").style.width=(list.length?Math.round(100*score/list.length):0)+"%";}
+
+function menu(){show("menu");const n={stripe:"🍭",sort:"🐮",jar:"🍬",dict:"✏️"};let t=[];for(const m in n){const b=localStorage.getItem("ccsl-best-"+m);if(b)t.push(n[m]+" best: "+b);}$("bests").textContent=t.join("   ");}
+
+function start(m){
+  mode=m;score=0;i=0;
+  let pool=WORDS;
+  if(m==="sort")pool=WORDS.filter(x=>!x.tricky);
+  list=shuffle(pool);show("game");$("hearBtn").classList.remove("hidden");next(true);
+}
+function next(first){
+  if(!first)i++;
+  if(i>=list.length)return finish();
+  tries=0;picked=[];locked=false;$("msg").textContent="";$("hint").textContent="";
+  $("prog").textContent="🍭 "+(i+1)+" / "+list.length;$("score").textContent=score;cane();
+  ({stripe:drawStripe,sort:drawSort,jar:drawJar})[mode]();
+  sayWord();
+}
+function correct(){
+  locked=true;
+  if(tries===0){score++;$("msg").textContent="🍬 Sweet! A new stripe on your candy cane!";}
+  else $("msg").textContent="✅ You got it! Keep going!";
+  $("score").textContent=score;cane();
+  speak(tries===0?"Sweet! You got it!":"You got it!");
+  setTimeout(()=>next(false),1300);
+}
+function miss(h){
+  tries++;const c=cur();
+  if(tries===1)$("hint").textContent="💡 "+h;
+  else $("hint").textContent="👀 Peek: "+c.w.toUpperCase()+"  ("+c.tip+")";
+  $("msg").textContent="❄️ Oops! Try again!";
+}
+
+/* MODE 1: hear and spell with tiles + one decoy */
+function drawStripe(){
+  const c=cur();
+  $("prompt").textContent="Listen, then spell the word with the candy tiles!";
+  const letters=c.w.split("");
+  const decoys="bcdfghjkmnpstvz".split("").filter(l=>!letters.includes(l));
+  const tiles=shuffle(letters.concat([decoys[Math.floor(Math.random()*decoys.length)]]));
+  let h='<div class="slots" id="slots">'+letters.map(()=>'<div class="slot"></div>').join("")+'</div><div class="tiles">';
+  tiles.forEach((l,k)=>{h+='<button class="tile" id="t'+k+'" onclick="tapTile('+k+',\''+l+'\')">'+l+'</button>';});
+  h+='</div><button class="back" onclick="undo()">⬅️ Undo</button>';
+  $("area").innerHTML=h;
+}
+function tapTile(k,l){
+  if(locked)return;const c=cur();
+  if(picked.length>=c.w.length)return;
+  picked.push({k:k,l:l});$("t"+k).classList.add("used");
+  $("slots").children[picked.length-1].textContent=l;
+  if(picked.length===c.w.length){
+    if(picked.map(p=>p.l).join("")===c.w)correct();
+    else{miss(c.tricky?c.tip:"Listen for the OW! "+c.tip);setTimeout(clearStripe,700);}
+  }
+}
+function undo(){if(locked||!picked.length)return;const p=picked.pop();$("t"+p.k).classList.remove("used");$("slots").children[picked.length].textContent="";}
+function clearStripe(){picked.forEach(p=>$("t"+p.k).classList.remove("used"));picked=[];[...$("slots").children].forEach(s=>s.textContent="");}
+
+/* MODE 2: cow or snow sort */
+function drawSort(){
+  const c=cur();
+  $("prompt").textContent="Say it out loud! Does the OW sound like cow or snow?";
+  let h='<div class="word-show">'+c.w.replace("ow","<u>ow</u>")+'</div>';
+  JARS.forEach(j=>{h+='<button class="choice" onclick="pickSort(this,\''+j[0]+'\')">'+j[1]+'</button>';});
+  $("area").innerHTML=h;
+}
+function pickSort(btn,snd){
+  if(locked)return;const c=cur();
+  if(snd===c.snd){btn.classList.add("right");correct();}
+  else{btn.classList.add("wrong");miss("Tap 🔊 and listen to the ow part again!");}
+}
+
+/* MODE 3: candy jar (spot the right spelling) */
+function drawJar(){
+  const c=cur();
+  $("prompt").textContent="Three candies, but only ONE is spelled right!";
+  let h="";
+  shuffle([c.w].concat(c.bad)).forEach(w=>{h+='<button class="choice" onclick="pickJar(this,\''+w+'\')">🍬 '+w+'</button>';});
+  $("area").innerHTML=h;
+}
+function pickJar(btn,w){
+  if(locked)return;const c=cur();
+  if(w===c.w){btn.classList.add("right");correct();}
+  else{btn.classList.add("wrong");miss("That candy has a mistake! "+c.tip);}
+}
+
+/* MODE 4: dictation on PAPER, then self-check */
+function startDict(){
+  mode="dict";score=0;list=[DICTATION];i=0;locked=false;show("game");
+  $("prog").textContent="✏️ Dictation";$("score").textContent=0;$("caneBar").style.width="0%";$("msg").textContent="";$("hint").textContent="";
+  $("prompt").innerHTML="📝 Grab a paper and pencil!<br>Listen to the sentence and WRITE it.<br>Tap 🔊 as many times as you need.";
+  $("area").innerHTML='<button class="mode g" style="text-align:center" onclick="showCheck()">✅ I wrote it! Check my paper</button>';
+  sayWord();
+}
+function showCheck(){
+  ticks=DCHECK.map(()=>false);
+  $("prompt").textContent="Hold your paper next to this one. Tap each thing you got right!";
+  let h='<div class="sentence">'+DICTATION.s+'</div>';
+  DCHECK.forEach((t,k)=>{h+='<button class="check" id="c'+k+'" onclick="tick('+k+')">⬜ '+t+'</button>';});
+  h+='<button class="hear" onclick="finishDict()">🍭 Done checking</button>';
+  $("area").innerHTML=h;
+}
+function tick(k){ticks[k]=!ticks[k];const b=$("c"+k);b.classList.toggle("on",ticks[k]);b.textContent=(ticks[k]?"✅ ":"⬜ ")+DCHECK[k];score=ticks.filter(Boolean).length;$("score").textContent=score;$("caneBar").style.width=Math.round(100*score/DCHECK.length)+"%";}
+function finishDict(){
+  show("done");
+  const n=ticks.filter(Boolean).length,key="ccsl-best-dict",best=Math.max(n,+(localStorage.getItem(key)||0));
+  localStorage.setItem(key,best);
+  const perfect=n===DCHECK.length;
+  $("doneTitle").textContent=perfect?"🌟 PERFECT sentence! Sweet job! 🌟":"✏️ Good try! Fix what's missing and write it once more.";
+  $("doneText").textContent="You got "+n+" of "+DCHECK.length+" checks. Best: "+best;
+  speak(perfect?"Perfect sentence! Sweet job!":"Good try! Write it one more time.");
+}
+
+function finish(){
+  show("done");
+  const key="ccsl-best-"+mode,best=Math.max(score,+(localStorage.getItem(key)||0));
+  localStorage.setItem(key,best);
+  const perfect=score===list.length;
+  $("doneTitle").textContent=perfect?"🌟 PERFECT! Your candy cane is complete! 🌟":"🍭 Great job, candy cane champ! 🍭";
+  $("doneText").textContent="You got "+score+" of "+list.length+" on the first try! Best: "+best;
+  speak(perfect?"Perfect! Your candy cane is complete!":"Great job, candy cane champ!");
+}
+
+(function snow(){const s=$("snow");if(!s||!s.appendChild)return;const e=["❄","🍬","❄","🍭","⭐"];for(let k=0;k<30;k++){const f=document.createElement("div");f.className="flake";f.textContent=e[k%e.length];f.style.left=(Math.random()*100)+"vw";f.style.fontSize=(10+Math.random()*16)+"px";f.style.animationDuration=(6+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*10)+"s";s.appendChild(f);}})();
+menu();
+</script>
+</body>
+</html>
